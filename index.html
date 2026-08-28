@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notion — Notes</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar glass-panel">
+
+        <div class="workspace">
+            <span class="workspace-icon">💼</span>
+            <span>Soumya Chandra Tiwary's Space</span>
+            <span class="dots">•••</span>
+        </div>
+
+        <div class="sidebar-icons">
+            <div class="side-icon active">⌂</div>
+            <div class="side-icon">💬</div>
+            <div class="side-icon">▤</div>
+            <div class="side-icon">▱</div>
+            <div class="side-icon" id="searchButton">⌕</div>
+        </div>
+
+        <div class="menu">
+
+            <div class="section-title">Private</div>
+
+            <div class="menu-item selected" data-page="notes">
+                <span>📒</span>
+                <span>Notes</span>
+            </div>
+
+            <div class="menu-item" data-page="new">
+                <span>＋</span>
+                <span>Add new</span>
+            </div>
+
+
+            <div class="section-title">Teamspaces</div>
+
+            <div class="menu-item">
+                <span>🏠</span>
+                <span>Team HQ</span>
+            </div>
+
+            <div class="menu-item">
+                <span>◉</span>
+                <span>Projects</span>
+            </div>
+
+            <div class="menu-item">
+                <span>☷</span>
+                <span>Tasks</span>
+            </div>
+
+            <div class="menu-item">
+                <span>▣</span>
+                <span>Meetings</span>
+            </div>
+
+            <div class="menu-item">
+                <span>▤</span>
+                <span>Docs</span>
+            </div>
+
+        </div>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="menu-item">
+                <span>🤖</span>
+                <span>Add agents</span>
+            </div>
+
+            <div class="menu-item">
+                <span>?</span>
+                <span>Help</span>
+            </div>
+
+            <div class="menu-item">
+                <span>♜</span>
+                <span>Trash</span>
+            </div>
+
+        </div>
+
+        <button class="new-chat">
+            ✨ New chat
+            <span>Ctrl + O</span>
+        </button>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main glass-panel">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>📒</span>
+                <strong>Notes</strong>
+                <span class="private">🔒 Private ▾</span>
+            </div>
+
+            <div class="top-actions">
+
+                <button>🔒 Share</button>
+                <button>☆</button>
+                <button>•••</button>
+
+            </div>
+
+        </header>
+
+
+        <section class="notes-container">
+
+            <div class="title-row">
+                <h1 id="reactive-title">📒 Notes</h1>
+            </div>
+
+
+            <div class="controls">
+
+                <button class="view-button">
+                    ▦ &nbsp; All notes
+                </button>
+
+                <div class="control-right">
+
+                    <button class="filter-button">
+                        ☷
+                    </button>
+
+                    <button class="new-note-button" id="newNoteButton">
+                        New note ▾
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="database-header">
+
+                <div> <span class="gray">Aa</span> &nbsp; Name </div>
+
+                <div class="add-property">
+                    ＋ Add property
+                </div>
+
+            </div>
+
+<div class="search-container" id="searchContainer">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search notes..."
+    >
+
+    <button id="clearSearch">×</button>
+
+</div>
+
+<div id="notesList">
+
+                <div class="note-row" data-note="Tech debt — rough thoughts">
+
+                    <span class="document-icon">▤</span>
+
+                    <span class="reactive-text">Tech debt — rough thoughts</span>
+
+                </div>
+
+
+                <div class="note-row" data-note="Remember to follow up on these"></div>
+
+                    <span class="document-icon">▤</span>
+
+                    <span class="reactive-text">Remember to follow up on these</span>
+
+                </div>
+
+            </div>
+
+
+            <button class="new-row" id="newRowButton">
+                ＋ New note
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= RIGHT PANEL ================= -->
+
+    <aside class="right-panel glass-panel">
+
+        <div class="right-header">
+
+            <div class="page-title">
+                🎨 &nbsp; Welcome to Notes ▾
+            </div>
+
+            <div class="right-icons">
+                ＋ &nbsp; □ &nbsp; ⧉ &nbsp; ⏱ &nbsp; •••
+            </div>
+
+        </div>
+
+
+        <div class="welcome-content">
+
+            <p class="starting-text">
+                It's easier to start small.
+                Want to pick a starting point?
+            </p>
+
+
+            <div class="suggestion">
+                Show me around my 📒 Notes
+            </div>
+
+
+            <p>
+                Notes is your private scratchpad for anything
+                you don't want to lose — debugging thoughts,
+                1:1 notes, snippets, or half-formed ideas
+                before they become docs.
+            </p>
+
+
+            <button class="blue-button" id="addNoteButton">
+                Try adding a note →
+            </button>
+
+
+            <div class="suggestion">
+                What belongs here?
+            </div>
+
+            <div class="suggestion">
+                Open Projects →
+            </div>
+
+
+            <div class="feedback">
+                ◇ &nbsp;&nbsp; ＋ &nbsp;&nbsp; 👍 &nbsp;&nbsp; 👎
+            </div>
+
+
+            <!-- LIQUID GLASS CARD -->
+
+            <div class="glass-card">
+
+                <div class="glass-label">
+                    📒 Notes
+                </div>
+
+                <div class="glass-input">
+                    Describe your own
+                </div>
+
+                <div class="glass-bottom">
+                    <span>＋ &nbsp; ☷ &nbsp; ◉</span>
+                    <span>Auto &nbsp; ↑</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+</div>
+
+
+<!-- NEW NOTE MODAL -->
+
+<div class="modal" id="noteModal">
+
+    <div class="modal-box">
+
+        <button class="close-modal" id="closeModal">
+            ×
+        </button>
+
+        <h2>Create a new note</h2>
+
+        <input
+            type="text"
+            id="noteInput"
+            placeholder="Enter note name..."
+        >
+
+        <button class="create-button" id="createNote">
+            Create note
+        </button>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
